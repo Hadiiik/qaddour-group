@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qaddour Group - الرئيسية</title>
+    <link rel="icon" type="image/x-icon" href="1760725773321.png">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        :root {
+            --primary: #F99A17;
+            --secondary: #183E6F;
+            --text: #183E6F;
+            --section: #183E6F;
+            --accent: #2A5A8C;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 8px;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+
+        .dark-mode {
+            --primary: #F99A17;
+            --secondary: #2A5A8C;
+            --text: #dbb784;
+            --section: #F99A17;
+            --accent: #4A7BB8;
+            --light: #121212;
+            --dark: #f8f9fa;
+            --gray: #a0a0a0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            transition: var(--transition);
+            line-height: 1.6;
+            
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(30deg);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23F99A17" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            animation: fadeInUp 1s ease 0.4s both;
+            box-shadow: 0 4px 15px rgba(249, 154, 23, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: floating3D 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            background-color: #e08a15;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(249, 154, 23, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--section);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .h2 ,h3 ,h4{
+            color : var(--text)!important ;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode .contact-card {
+            background-color: #1e1e1e;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dark-mode .contact-card h3 {
+            color: var(--accent);
+        }
+
+        .contact-card p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .map-link:hover {
+            color: var(--secondary);
+        }
+
+        .contact-form {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .dark-mode .contact-form {
+            background-color: #1e1e1e;
+        }
+
+        .contact-form h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .dark-mode .contact-form h3 {
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .dark-mode .form-group label {
+            color: var(--accent);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode .form-control {
+            background-color: #2a2a2a;
+            border-color: #444;
+            color: var(--dark);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(249, 154, 23, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #e08a15 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(249, 154, 23, 0.4);
+        }
+
+        /* Locations Section */
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .location-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode .location-card {
+            background-color: #1e1e1e;
+        }
+
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .location-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .location-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .location-card:hover .location-image img {
+            transform: scale(1.05);
+        }
+
+        .location-content {
+            padding: 1.5rem;
+        }
+
+        .location-content h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .dark-mode .location-content h3 {
+            color: var(--accent);
+        }
+
+        .location-content p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        .location-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .location-link:hover {
+            color: var(--secondary);
+            gap: 0.7rem;
+        }
+
+        /* Products Preview Section */
+        .products-preview {
+            background: linear-gradient(135deg, rgba(24, 62, 111, 0.03) 0%, rgba(42, 90, 140, 0.03) 100%);
+            padding: 5rem 0;
+        }
+
+        .products-preview-content {
+            text-align: center;
+        }
+
+        .products-preview-content h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .products-preview-content p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.2rem;
+        }
+
+        .categories-preview {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .category-tag {
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dark-mode .category-tag {
+            background-color: var(--accent);
+        }
+
+        .view-all-products {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, #e08a15 100%);
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(249, 154, 23, 0.3);
+            margin-top: 2rem;
+        }
+
+        .view-all-products:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(249, 154, 23, 0.4);
+        }
+
+        .view-all-products i {
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+            padding-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--secondary);
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .toast {
+                min-width: auto;
+                max-width: 90%;
+                margin: 0 10px;
+            }
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding: 3rem 0;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-preview {
+                flex-direction: column;
+                align-items: center;
+            }
+
+
+
+            .view-all-products {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #F99A17 0%, #E08A15 100%);
+            color: white;
+            /* padding: 1rem 3.5rem; */
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            /* font-size: 1.3rem; */
+            /* margin-top: 2rem; */
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            animation: floating3D 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            box-shadow: 0 10px 30px rgba(249, 154, 23, 0.3);
+            transition: all 0.4s ease-out;
+            will-change: transform;
+        }
+
+        .view-all-products i {
+            margin-right: 0;
+            /* margin-left: 5px; */
+        }
+
+        @keyframes floating3D {
+            0% {
+                transform: rotateX(-2deg) rotateY(-3deg) rotateZ(-0.5deg) translateY(-5px) translateZ(10px);
+            }
+
+            50% {
+                transform: rotateX(2deg) rotateY(3deg) rotateZ(0.5deg) translateY(5px) translateZ(20px);
+            }
+
+            100% {
+                transform: rotateX(-2deg) rotateY(-3deg) rotateZ(-0.5deg) translateY(-5px) translateZ(10px);
+            }
+        }
+
+        .view-all-products::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.2) 30%,
+                    rgba(255, 255, 255, 0.5) 50%,
+                    rgba(255, 255, 255, 0.2) 70%,
+                    transparent 100%);
+            animation: shimmer 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .view-all-products:hover {
+            transform: scale3d(1.05, 1.05, 1.1) rotateY(5deg) rotateX(3deg);
+            box-shadow: 0 25px 40px rgba(249, 154, 23, 0.4);
+            animation: none;
+        }
+
+        .view-all-products:active {
+            transform: scale3d(0.98, 0.98, 0.95);
+            box-shadow: 0 10px 20px rgba(249, 154, 23, 0.3);
+            transition: all 0.1s;
+        }
+
+        }
+                /* Toast Container */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            min-width: 300px;
+            max-width: 450px;
+            background: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            pointer-events: auto;
+            animation: slideInRight 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border-right: 4px solid;
+        }
+
+        .dark-mode .toast {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        .toast.success {
+            border-right-color: var(--success);
+        }
+
+        .toast.error {
+            border-right-color: var(--danger);
+        }
+
+        .toast.warning {
+            border-right-color: var(--warning);
+        }
+
+        .toast.info {
+            border-right-color: var(--info);
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toast.success .toast-icon {
+            color: var(--success);
+        }
+
+        .toast.error .toast-icon {
+            color: var(--danger);
+        }
+
+        .toast.warning .toast-icon {
+            color: var(--warning);
+        }
+
+        .toast.info .toast-icon {
+            color: var(--info);
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .toast-message {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        .toast-close:hover {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--dark);
+        }
+
+        .dark-mode .toast-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+
+        .toast-progress-bar {
+            height: 100%;
+            width: 100%;
+            animation: progress 5s linear forwards;
+        }
+
+        .toast.success .toast-progress-bar {
+            background: var(--success);
+        }
+
+        .toast.error .toast-progress-bar {
+            background: var(--danger);
+        }
+
+        .toast.warning .toast-progress-bar {
+            background: var(--warning);
+        }
+
+        .toast.info .toast-progress-bar {
+            background: var(--info);
+        }
+        /* Toast Animations */
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes progress {
+            from {
+                width: 100%;
+            }
+            to {
+                width: 0%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="toast-container" id="toastContainer"></div>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i data-feather="zap"></i>
+                    <h1>Qaddour Group</h1>
+                </div>
+
+                <button class="mobile-menu">
+                    <i data-feather="menu"></i>
+                </button>
+
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="products.html" class="products-nav-link">
+                                 المنتجات
+                            </a></li>
+                        <li><a href="#about">عن الشركة</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                        <li><a href="#locations">فروعنا</a></li>
+                    </ul>
+                </nav>
+
+                <button class="theme-toggle">
+                    <i data-feather="moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>طاقة شمسية مستدامة لمستقبل أفضل</h2>
+                <p>نقدم أحدث حلول الطاقة الشمسية من ألواح شمسية، بطاريات ليثيوم، وانفرترات عالية الجودة لتحقيق أقصى
+                    استفادة من الطاقة النظيفة.</p>
+                <a href="products.html" class="cta-button view-all-products">استكشف منتجاتنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Preview Section -->
+    <section class="products-preview">
+        <div class="container">
+            <div class="products-preview-content">
+                <h3>منتجاتنا المتميزة</h3>
+                <p>نقدم مجموعة واسعة من منتجات الطاقة الشمسية عالية الجودة لتلبية جميع احتياجاتك</p>
+
+                <div class="categories-preview">
+                    <span class="category-tag">
+                        <i data-feather="battery-charging"></i>
+                        بطاريات الليثيوم
+                    </span>
+                    <span class="category-tag">
+                        <i data-feather="zap"></i>
+                        الانفرترات
+                    </span>
+                    <span class="category-tag">
+                        <i data-feather="activity"></i>
+                        انفرترات عالية الجهد
+                    </span>
+                    <span class="category-tag">
+                        <i data-feather="sun"></i>
+                        الألواح الشمسية
+                    </span>
+                    <span class="category-tag">
+                        <i data-feather="shopping-bag"></i>
+                        أحدث العروض
+                    </span>
+                </div>
+
+                <a href="products.html" class="view-all-products">
+                    <i data-feather="arrow-left"></i>
+                    عرض جميع المنتجات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>عن الشركة</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Qaddour Group رائدة في مجال الطاقة الشمسية</h3>
+                    <p>نحن شركة رائدة في مجال حلول الطاقة الشمسية، نقدم منتجات عالية الجودة وخدمات احترافية لتلبية
+                        احتياجات عملائنا في جميع أنحاء المملكة.</p>
+                    <p>بخبرة تزيد عن 10 سنوات في السوق، نفتخر بتقديم أحدث التقنيات في مجال الطاقة الشمسية مع الحفاظ على
+                        أعلى معايير الجودة والكفاءة.</p>
+
+                    <div class="about-features">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i data-feather="award"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>جودة عالمية</h4>
+                                <p>منتجاتنا تحمل شهادات جودة عالمية وتتوافق مع المعايير الدولية</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i data-feather="users"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>فريق متخصص</h4>
+                                <p>فريقنا من المهندسين والفنيين المتخصصين يضمن تقديم أفضل الحلول</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i data-feather="shield"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>ضمان ممتد</h4>
+                                <p>نقدم ضمانًا ممتدًا على جميع منتجاتنا يصل إلى 10 سنوات</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i data-feather="clock"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>دعم فني 24/7</h4>
+                                <p>خدمة العملاء والدعم الفني متاح على مدار الساعة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="public/space_station.jpg" alt="عن الشركة" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>اتصل بنا</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <h3><i data-feather="phone"></i> معلومات الاتصال</h3>
+                        <p><i data-feather="phone-call"></i> واتساب: +352 681 523 718</p>
+                        <p><i data-feather="smartphone"></i> واتساب: +90 534 897 56 89</p>
+                        <p><i data-feather="mail"></i> البريد: kadoorrkroup@gmail.com</p>
+                        <p><i data-feather="clock"></i> أوقات العمل: 8:00 ص - 6:00 م</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3><i data-feather="send"></i> وسائل التواصل</h3>
+                        <p><i data-feather="message-circle"></i> واتساب: +352 681 523 718</p>
+                        <p><i data-feather="send"></i> تلغرام: @</p>
+                        <div class="social-links">
+                            <a href="#"><i data-feather="facebook"></i></a>
+                            <a href="#"><i data-feather="twitter"></i></a>
+                            <a href="#"><i data-feather="instagram"></i></a>
+                            <a href="#"><i data-feather="linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>أرسل رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">الاسم الكامل</label>
+                            <input type="text" id="contactName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">البريد الإلكتروني</label>
+                            <input type="email" id="contactEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">الموضوع</label>
+                            <input type="text" id="contactSubject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">الرسالة</label>
+                            <textarea id="contactMessage" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations">
+        <div class="container">
+            <div class="section-title">
+                <h2>فروعنا</h2>
+            </div>
+            <div class="locations-grid" id="locations-container">
+                <!-- Locations will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن الشركة</h3>
+                    <p>Qaddour Group رائدة في مجال حلول الطاقة الشمسية، نقدم منتجات عالية الجودة وخدمات احترافية لتلبية
+                        احتياجات عملائنا.</p>
+                    <div class="social-links">
+                        <a href="#"><i data-feather="facebook"></i></a>
+                        <a href="#"><i data-feather="twitter"></i></a>
+                        <a href="#"><i data-feather="instagram"></i></a>
+                        <a href="#"><i data-feather="linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="#about">عن الشركة</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                        <li><a href="#locations">فروعنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <p><i data-feather="map-pin"></i> العنوان: ادلب - سرمدا 300 متر بعد الدوارالزراعي</p>
+                    <p><i data-feather="phone"></i> +352 681 523 718 +   </p>
+                    <p><i data-feather="mail"></i> البريد: kadoorrkroup@gmail.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2026 Qaddour Group</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const body = document.body;
+        const themeToggle = document.querySelector('.theme-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const nav = document.querySelector('nav');
+        const contactForm = document.getElementById('contactForm');
+        const locationsContainer = document.getElementById('locations-container');
+        class Toast {
+                constructor() {
+                    this.container = document.getElementById('toastContainer');
+                }
+
+                show(message, type = 'info', title = '') {
+                    const titles = {
+                        success: 'نجاح',
+                        error: 'خطأ',
+                        warning: 'تنبيه',
+                        info: 'معلومة'
+                    };
+
+                    const toast = document.createElement('div');
+                    toast.className = `toast ${type}`;
+
+                    const iconMap = {
+                        success: 'check-circle',
+                        error: 'alert-circle',
+                        warning: 'alert-triangle',
+                        info: 'info'
+                    };
+
+                    toast.innerHTML = `
+                    <div class="toast-icon">
+                        <i data-feather="${iconMap[type]}"></i>
+                    </div>
+                    <div class="toast-content">
+                        <div class="toast-title">${title || titles[type]}</div>
+                        <div class="toast-message">${message}</div>
+                    </div>
+                    <button class="toast-close">
+                        <i data-feather="x"></i>
+                    </button>
+                    <div class="toast-progress">
+                        <div class="toast-progress-bar"></div>
+                    </div>
+                `;
+
+                    this.container.appendChild(toast);
+                    feather.replace();
+
+                    const closeBtn = toast.querySelector('.toast-close');
+                    closeBtn.addEventListener('click', () => {
+                        this.remove(toast);
+                    });
+
+                    setTimeout(() => {
+                        this.remove(toast);
+                    }, 5000);
+                }
+
+                remove(toast) {
+                    toast.style.animation = 'slideInRight 0.4s ease reverse';
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 400);
+                }
+
+                success(message, title = 'نجاح') {
+                    this.show(message, 'success', title);
+                }
+
+                error(message, title = 'خطأ') {
+                    this.show(message, 'error', title);
+                }
+
+                warning(message, title = 'تنبيه') {
+                    this.show(message, 'warning', title);
+                }
+
+                info(message, title = 'معلومة') {
+                    this.show(message, 'info', title);
+                }
+            }
+
+            const toast = new Toast();
+
+
+        // Locations data
+        const locations = [
+            {
+                name: "الفرع الرئيسي - ادلب",
+                address: " ادلب - سرمدا 300 متر بعد الدوارالزراعي",
+                phone: "+352 681 523 718",
+                image: "public/space_station.jpg",
+                mapLink: "https://maps.app.goo.gl/LnoTukMw5j6zUTZ27?g_st=awb"
+            },
+            {
+                name: "فرع دمشق",
+                address: "دمشق - شارع بغداد - مقابل شعبة التجنيد سابقا",
+                phone: "+90 534 897 56 89",
+                image: "public/space_station.jpg",
+                mapLink: "https://maps.app.goo.gl/8Jst1zWL32NRto4f6"
+            },
+        ];
+
+        // Initialize the site
+        document.addEventListener('DOMContentLoaded', function () {
+            feather.replace();
+
+            // Load theme from localStorage
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeToggle.innerHTML = feather.icons['sun'].toSvg();
+            }
+
+            loadLocations();
+
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        nav.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Theme Toggle
+        themeToggle.addEventListener('click', function () {
+            body.classList.toggle('dark-mode');
+
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = feather.icons['sun'].toSvg();
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = feather.icons['moon'].toSvg();
+            }
+
+            feather.replace();
+        });
+
+        // Mobile Menu Toggle
+        mobileMenu.addEventListener('click', function () {
+            nav.classList.toggle('active');
+            feather.replace();
+        });
+
+        // Contact Form submission
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            sendToTelegram(name, email, subject, message);
+            setTimeout(() => {
+                toast.success(`شكراً ${name}، تم استلام رسالتك بنجاح! سنرد عليك في أقرب وقت.`);
+                contactForm.reset();
+            }, 600);
+            
+        });
+
+        // Load locations into the grid
+        function loadLocations() {
+            locationsContainer.innerHTML = '';
+            locations.forEach(location => {
+                const locationCard = createLocationCard(location);
+                locationsContainer.appendChild(locationCard);
+            });
+
+            feather.replace();
+        }
+
+        // Create location card element
+        function createLocationCard(location) {
+            const card = document.createElement('div');
+            card.className = 'location-card';
+            card.innerHTML = `
+                <div class="location-image">
+                    <img 
+                        src="${location.image}" 
+                        alt="${location.name}"
+                        loading="lazy"
+                    >
+                </div>
+                <div class="location-content">
+                    <h3>${location.name}</h3>
+                    <p>${location.address}</p>
+                    <p><i data-feather="phone"></i> ${location.phone}</p>
+                    <a href="${location.mapLink}" target="_blank" class="location-link">
+                        <i data-feather="map-pin"></i>
+                        عرض على الخريطة
+                    </a>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function sendToTelegram(name, email, subject, Message) {
+        const cleanEmail  = email.trim();
+                const message = `
+                📦 *رسالة جديدة من موقع Qaddour Group*
+
+                👤 *الاسم:* ${name}
+                📧 *البريد الإلكتروني:* \`${cleanEmail}\`
+                📝 *الموضوع:* ${subject}
+                💬 *الرسالة:* ${Message}
+
+                ──────────────────
+                📧 *للرد على العميل:*
+                انسخ البريد الإلكتروني التالي:
+                \`${cleanEmail}\`
+
+                📋 *نص الرد الجاهز للنسخ:*
+                \`\`\`
+                مرحباً ${name}،
+
+                نشكرك على تواصلك مع Qaddour Group بخصوص "${subject}".
+
+                لقد تلقينا رسالتك وسنقوم بالرد عليك في أقرب وقت ممكن.
+
+                مع أطيب التحيات،
+                فريق Qaddour Group
+                \`\`\`
+                    `;
+
+                const TOKEN = "8646207368:AAGkm-a8OdD3AQFPP6LrfbBVI5kN-mI2oOk";
+                const ID = "-1003534192692";
+
+                fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: ID,
+                        text: message,
+                        parse_mode: 'Markdown',
+                    }),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Reset button state
+                        submitBtn.disabled = false;
+                        btnText.style.display = 'inline';
+                        btnLoading.style.display = 'none';
+
+                        toast.success(`شكراً ${name}، تم استلام رسالتك بنجاح! سنقوم بالرد عليك عبر البريد الإلكتروني ${email} في أقرب وقت ممكن.`);
+                        closeModalFunc();
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+
+                        // Reset button state
+                        submitBtn.disabled = false;
+                        btnText.style.display = 'inline';
+                        btnLoading.style.display = 'none';
+
+                        toast.error('عذراً، حدث خطأ أثناء إرسال الرسالة. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.');
+                    });
+            }
+    </script>
+</body>
+
+</html>

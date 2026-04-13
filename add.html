@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Qaddour Group | مدير المنتجات المتعددة - مصفوفة جاهزة للنسخ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            padding: 1.5rem;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            background: linear-gradient(135deg, #0a2b44, #1e4a76);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 32px;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 25px -8px rgba(0, 0, 0, 0.15);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sub {
+            opacity: 0.85;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 1.8rem;
+        }
+
+        /* form panel */
+        .form-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 1.6rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .form-panel h2 {
+            color: #1e3a5f;
+            border-right: 4px solid #F99A17;
+            padding-right: 12px;
+            margin-bottom: 1.3rem;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: #2c3e66;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e2edf2;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #F99A17;
+            box-shadow: 0 0 0 3px rgba(249, 154, 23, 0.1);
+        }
+
+        .price-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .price-row input {
+            flex: 1;
+        }
+
+        .currency-badge {
+            background: #e9ecef;
+            padding: 8px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .specs-area {
+            background: #f9fbfd;
+            border-radius: 18px;
+            padding: 0.8rem;
+        }
+
+        .spec-item {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .spec-item input {
+            flex: 1;
+        }
+
+        .spec-item button {
+            background: #dc2626;
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-spec {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        .cat-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .cat-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .cat-btn.active {
+            background: #1e4a76;
+            color: white;
+        }
+
+        .submit-product {
+            background: #F99A17;
+            color: #1e293b;
+            font-weight: bold;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 40px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .submit-product:hover {
+            background: #e08a15;
+            transform: translateY(-2px);
+        }
+
+        /* products panel */
+        .products-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 1.6rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px dashed #e2edf2;
+        }
+
+        .btn-copy-all,
+        .btn-clear {
+            background: #2c3e66;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-clear {
+            background: #64748b;
+        }
+
+        .products-list {
+            max-height: 65vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .product-card {
+            background: #fefefe;
+            border: 1px solid #eef2f6;
+            border-radius: 24px;
+            padding: 1rem;
+            transition: 0.2s;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .product-title-badge {
+            font-weight: 800;
+            color: #1e3a5f;
+        }
+
+        .product-actions button {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 12px;
+            border-radius: 18px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.7rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-top: 8px;
+        }
+
+        .info-note {
+            font-size: 0.7rem;
+            color: #3b82f6;
+            margin-top: 5px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #1e293b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            z-index: 999;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 1rem;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .form-panel {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔆 Qaddour Group | منشئ المنتجات المتعددة</h1>
+            <div class="sub">📦 إدارة منتجات غير محدودة | توليد ID تلقائي | موديل عشوائي في حال تركه فارغاً | السعر
+                اختياري (يترك فارغاً) | مصفوفة كاملة قابلة للنسخ</div>
+        </div>
+
+        <div class="dashboard">
+            <!-- نموذج الإضافة -->
+            <div class="form-panel">
+                <h2>➕ إضافة منتج جديد</h2>
+                <form id="productForm">
+                    <div class="form-group">
+                        <label>🏷️ عنوان المنتج *</label>
+                        <input type="text" id="prodTitle" placeholder="مثال: بطارية ليثيوم جرين" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🔧 الموديل (اختياري - سيتم توليد موديل عشوائي إن ترك فارغاً)</label>
+                        <input type="text" id="prodModel" placeholder="اتركه فارغاً لتوليد موديل عشوائي">
+                    </div>
+                    <div class="form-group">
+                        <label>📂 التصنيف</label>
+                        <div class="cat-group" id="catGroup">
+                            <button type="button" class="cat-btn" data-cat="offers">🎁 عروض</button>
+                            <button type="button" class="cat-btn" data-cat="batteries">🔋 بطاريات</button>
+                            <button type="button" class="cat-btn" data-cat="inverters">⚡ انفرترات</button>
+                            <button type="button" class="cat-btn" data-cat="high-voltage">⚡ عالي الجهد</button>
+                            <button type="button" class="cat-btn" data-cat="panels">☀️ ألواح</button>
+                        </div>
+                        <input type="hidden" id="prodCategory" value="offers">
+                    </div>
+                    <div class="form-group">
+                        <label>📋 المواصفات (أضف مواصفات متعددة)</label>
+                        <div class="specs-area" id="specsContainer"></div>
+                        <button type="button" class="add-spec" id="addSpecBtn">+ إضافة مواصفة</button>
+                    </div>
+                    <div class="form-group">
+                        <label>💰 السعر (بالدولار USD - اختياري)</label>
+                        <div class="price-row">
+                            <input type="number" id="prodPriceUSD" step="any"
+                                placeholder="مثال: 2500 (اتركه فارغاً إن أردت)">
+                            <span class="currency-badge">USD $</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>📝 وصف المنتج</label>
+                        <textarea id="prodDesc" rows="2" placeholder="وصف قصير (اختياري)"></textarea>
+                    </div>
+                    <button type="submit" class="submit-product">✨ إضافة المنتج ✨</button>
+                </form>
+                <div style="margin-top: 12px; font-size: 12px; background:#f1f5f9; border-radius: 20px; padding: 10px;">
+                    💡 <strong>ملاحظات:</strong> <br>
+                    • الموديل: إن تركته فارغاً سيتم توليد موديل عشوائي (مثل MOD-7X2K).<br>
+                    • السعر: اختياري، إذا ترك فارغاً يصبح null في الكائن.<br>
+                    • الصورة: تُولد تلقائياً باسم ذكي من العنوان والموديل.<br>
+                    • جميع المنتجات تُجمع في مصفوفة رئيسية قابلة للنسخ.
+                </div>
+            </div>
+
+            <!-- عرض المنتجات والمصفوفة -->
+            <div class="products-panel">
+                <div class="toolbar">
+                    <h3 style="color:#1e3a5f;">📦 المنتجات (<span id="productCount">0</span>)</h3>
+                    <div>
+                        <button class="btn-copy-all" id="copyAllBtn">📋 نسخ المصفوفة كاملة (JSON)</button>
+                        <button class="btn-clear" id="clearAllBtn">🗑️ مسح الكل</button>
+                    </div>
+                </div>
+                <div id="productsList" class="products-list">
+                    <div style="text-align:center; color:#94a3b8; padding:2rem;">✨ لا توجد منتجات، أضف منتجاً من النموذج
+                        الجانبي ✨</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toastMsg">✅ تم النسخ</div>
+
+    <script>
+        // المصفوفة الرئيسية
+        let productsMaster = [];
+
+        // عناصر DOM
+        const prodTitle = document.getElementById('prodTitle');
+        const prodModel = document.getElementById('prodModel');
+        const prodCategoryHidden = document.getElementById('prodCategory');
+        const prodPriceUSD = document.getElementById('prodPriceUSD');
+        const prodDesc = document.getElementById('prodDesc');
+        const specsContainer = document.getElementById('specsContainer');
+        const addSpecBtn = document.getElementById('addSpecBtn');
+        const productsListDiv = document.getElementById('productsList');
+        const productCountSpan = document.getElementById('productCount');
+        const copyAllBtn = document.getElementById('copyAllBtn');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const toastMsg = document.getElementById('toastMsg');
+
+        // المواصفات المؤقتة
+        let tempSpecs = [];
+
+        // ========== إدارة التصنيف ==========
+        const catBtns = document.querySelectorAll('.cat-btn');
+        catBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                catBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                prodCategoryHidden.value = btn.getAttribute('data-cat');
+            });
+        });
+        // تعيين الافتراضي
+        document.querySelector('.cat-btn[data-cat="offers"]').classList.add('active');
+        prodCategoryHidden.value = 'offers';
+
+        // ========== إدارة المواصفات ==========
+        function renderSpecs() {
+            specsContainer.innerHTML = '';
+            tempSpecs.forEach((spec, idx) => {
+                const div = document.createElement('div');
+                div.className = 'spec-item';
+                div.innerHTML = `
+                <input type="text" value="${escapeHtml(spec)}" placeholder="مواصفة" data-idx="${idx}" class="spec-edit">
+                <button type="button" class="remove-spec" data-idx="${idx}">✕</button>
+            `;
+                specsContainer.appendChild(div);
+            });
+            // أحداث التعديل
+            document.querySelectorAll('.spec-edit').forEach(inp => {
+                inp.addEventListener('change', (e) => {
+                    const idx = parseInt(inp.getAttribute('data-idx'));
+                    tempSpecs[idx] = inp.value;
+                });
+            });
+            document.querySelectorAll('.remove-spec').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = parseInt(btn.getAttribute('data-idx'));
+                    tempSpecs.splice(idx, 1);
+                    renderSpecs();
+                });
+            });
+        }
+
+        addSpecBtn.addEventListener('click', () => {
+            tempSpecs.push('');
+            renderSpecs();
+        });
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // توليد موديل عشوائي إذا كان فارغاً
+        function generateRandomModel() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+            let randomStr = '';
+            for (let i = 0; i < 6; i++) {
+                randomStr += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return `MOD-${randomStr}`;
+        }
+
+        // توليد ID تلقائي (متسلسل بناءً على أقصى ID)
+        function generateAutoId() {
+            if (productsMaster.length === 0) return 1;
+            const maxId = Math.max(...productsMaster.map(p => p.id), 0);
+            return maxId + 1;
+        }
+
+        // توليد اسم صورة ذكي بناءً على العنوان والموديل (بدون رابط خارجي ثابت)
+        function generateSmartImage(title, model) {
+            let cleanTitle = title.replace(/[^\w\s]/gi, '').replace(/\s+/g, '-').substring(0, 35);
+            let cleanModel = model.replace(/[^\w\-]/gi, '').substring(0, 15);
+            const slug = `${cleanTitle}-${cleanModel}`.toLowerCase();
+            // نستخدم خدمة placeholder images مع نص يعبر عن المنتج
+            return `https://via.placeholder.com/400x300/F99A17/ffffff?text=${encodeURIComponent(title.substring(0, 28))}`;
+        }
+
+        // إنشاء كائن المنتج الكامل حسب القواعد الجديدة
+        function buildProductObject() {
+            const title = prodTitle.value.trim();
+            if (!title) {
+                alert('الرجاء إدخال عنوان المنتج');
+                return null;
+            }
+
+            // الموديل: إذا كان فارغاً نولده عشوائياً
+            let modelRaw = prodModel.value.trim();
+            let finalModel = modelRaw === "" ? generateRandomModel() : modelRaw;
+
+            const category = prodCategoryHidden.value;
+            let specs = tempSpecs.filter(s => s.trim() !== '');
+            if (specs.length === 0) specs = ['جودة عالية', 'كفاءة ممتازة'];
+
+            // السعر: إذا كان فارغاً يصبح null، وإلا يصبح نص "$ x دولار"
+            let priceValue = prodPriceUSD.value.trim();
+            let finalPrice = null;
+            if (priceValue !== "" && !isNaN(parseFloat(priceValue))) {
+                const numericPrice = parseFloat(priceValue);
+                finalPrice = `${numericPrice.toLocaleString()} دولار أمريكي`;
+            } else {
+                finalPrice = null;   // سيظهر كـ null في JSON
+            }
+
+            const description = prodDesc.value.trim() || `منتج ممتاز من فئة ${category} - حلول طاقة شمسية.`;
+            const newId = generateAutoId();
+            const dynamicImage = generateSmartImage(title, finalModel);
+
+            // بناء الكائن النهائي
+            const productObj = {
+                id: newId,
+                title: title,
+                model: finalModel,
+                category: category,
+                specs: specs,
+                price: finalPrice,    // يمكن أن يكون null
+                description: description,
+                image: dynamicImage
+            };
+            return productObj;
+        }
+
+        // إضافة منتج إلى المصفوفة الرئيسية
+        function addProductToMaster() {
+            const newProduct = buildProductObject();
+            if (!newProduct) return false;
+            productsMaster.push(newProduct);
+            renderProductsList();
+            resetFormFields();
+            showToast(`✅ تم إضافة "${newProduct.title}" (موديل: ${newProduct.model})`);
+            return true;
+        }
+
+        // إعادة تعيين الحقول مع الاحتفاظ بالمواصفات الافتراضية
+        function resetFormFields() {
+            prodTitle.value = '';
+            prodModel.value = '';
+            prodPriceUSD.value = '';
+            prodDesc.value = '';
+            tempSpecs = [];
+            renderSpecs();
+            // إعادة التصنيف الافتراضي
+            catBtns.forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.cat-btn[data-cat="offers"]').classList.add('active');
+            prodCategoryHidden.value = 'offers';
+            prodTitle.focus();
+            // إضافة مواصفة افتراضية خفيفة لتسهيل الإدخال (اختياري) يمكن تركها فارغة لكن نضيف مثال
+            if (tempSpecs.length === 0) {
+                // لا نضجبر، المستخدم يضيف بنفسه
+            }
+        }
+
+        // عرض المنتجات في اللوحة مع كود كل منتج والمصفوفة كاملة في الأسفل
+        function renderProductsList() {
+            const count = productsMaster.length;
+            productCountSpan.innerText = count;
+            if (count === 0) {
+                productsListDiv.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:2rem;">📭 لا توجد منتجات. أضف منتجاً باستخدام النموذج.</div>`;
+                return;
+            }
+
+            productsListDiv.innerHTML = '';
+            // عرض كل منتج على حدة
+            productsMaster.forEach((product, idx) => {
+                const jsonPretty = JSON.stringify(product, null, 8);
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                <div class="product-header">
+                    <div>
+                        <span class="product-title-badge">#${product.id} - ${escapeHtml(product.title)}</span>
+                        <span style="background:#eef2ff; padding:2px 12px; border-radius:20px; font-size:12px; margin-right:8px;">${product.category}</span>
+                        <span style="color:#F99A17; font-weight:600;">${product.price !== null ? product.price : 'سعر غير محدد'}</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="copy-single" data-index="${idx}" title="نسخ كود هذا المنتج">📋 نسخ</button>
+                        <button class="delete-single" data-index="${idx}" title="حذف">🗑️</button>
+                    </div>
+                </div>
+                <div class="code-block" id="code-${idx}">${escapeHtml(jsonPretty)}</div>
+                <div class="info-note">🖼️ صورة مولدّة: ${product.image.substring(0, 65)}...</div>
+            `;
+                productsListDiv.appendChild(card);
+            });
+
+            // أحداث النسخ الفردي
+            document.querySelectorAll('.copy-single').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = parseInt(btn.getAttribute('data-index'));
+                    const singleObj = productsMaster[idx];
+                    copyToClipboard(JSON.stringify(singleObj, null, 8));
+                    showToast(`📋 نسخ منتج: ${singleObj.title}`);
+                });
+            });
+            // أحداث الحذف الفردي
+            document.querySelectorAll('.delete-single').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = parseInt(btn.getAttribute('data-index'));
+                    const removed = productsMaster.splice(idx, 1)[0];
+                    renderProductsList();
+                    showToast(`🗑️ تم حذف "${removed.title}"`);
+                });
+            });
+        }
+
+        // نسخ المصفوفة الكاملة
+        function copyFullArray() {
+            if (productsMaster.length === 0) {
+                showToast('⚠️ لا توجد منتجات لنسخها', 1500);
+                return;
+            }
+            const fullArrayJson = JSON.stringify(productsMaster, null, 8);
+            copyToClipboard(fullArrayJson);
+            showToast(`📦 تم نسخ المصفوفة الكاملة (${productsMaster.length} منتج)`);
+        }
+
+        // مسح الكل
+        function clearAllProducts() {
+            if (productsMaster.length === 0) return;
+            if (confirm('⚠️ هل أنت متأكد من حذف جميع المنتجات؟')) {
+                productsMaster = [];
+                renderProductsList();
+                showToast('🧹 تم مسح جميع المنتجات');
+            }
+        }
+
+        // نسخ إلى الحافظة
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg, duration = 2000) {
+            toastMsg.textContent = msg;
+            toastMsg.classList.add('show');
+            setTimeout(() => toastMsg.classList.remove('show'), duration);
+        }
+
+        // حدث إضافة المنتج
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            addProductToMaster();
+        });
+
+        copyAllBtn.addEventListener('click', copyFullArray);
+        clearAllBtn.addEventListener('click', clearAllProducts);
+
+        // إضافة بعض الأمثلة التوضيحية (اختياري ولكن لا نضيف تلقائياً لتجنب الازدحام)
+        function loadDemoProducts() {
+            if (productsMaster.length > 0 && !confirm('سيتم إضافة منتجين تجريبيين إلى القائمة الحالية. متابعة؟')) return;
+            const demo1 = {
+                id: generateAutoId(),
+                title: "بطارية ليثيوم 200Ah نظام 24",
+                model: "LITH-24200",
+                category: "batteries",
+                specs: ["سعة 200 أمبير", "نظام 24 فولت", "ضمان 5 سنوات"],
+                price: "2,500 دولار أمريكي",
+                description: "بطارية ليثيوم عالية الجودة من Basen Green.",
+                image: generateSmartImage("بطارية ليثيوم 200Ah", "LITH-24200")
+            };
+            const demo2 = {
+                id: generateAutoId() + 1,
+                title: "انفرتر هجين 3 كيلو واط",
+                model: "",   // intentionally empty -> later random when building? but in static demo we give model
+                category: "inverters",
+                specs: ["قدرة 3 كيلو واط", "هجين", "كفاءة عالية"],
+                price: null,   // مثال: سعر فارغ
+                description: "انفرتر مثالي للمنازل والمنشآت الصغيرة",
+                image: generateSmartImage("انفرتر هجين 3 كيلو واط", "INV-H3000")
+            };
+            // نضمن للمنتج الثاني موديل عشوائي لأنه فارغ في الثابت
+            demo2.model = generateRandomModel();
+            productsMaster.push(demo1, demo2);
+            renderProductsList();
+            showToast("تمت إضافة منتجين تجريبيين (أحدهما سعره null والآخر موديل عشوائي)");
+        }
+
+        // زر تجريبي سريع
+        const demoBtn = document.createElement('button');
+        demoBtn.textContent = '📦 تحميل منتجين تجريبيين (موديل عشوائي / سعر فارغ)';
+        demoBtn.style.cssText = 'background:#334155; color:white; border:none; border-radius:40px; padding:8px; width:100%; margin-top:12px; cursor:pointer; font-size:0.8rem';
+        demoBtn.onclick = loadDemoProducts;
+        document.querySelector('.form-panel').appendChild(demoBtn);
+
+        // تهيئة المواصفات الافتراضية: نضيف حقلين مثال لسهولة التجربة
+        tempSpecs = ["كفاءة عالية", "ضمان ممتد"];
+        renderSpecs();
+        renderProductsList();
+    </script>
+</body>
+
+</html>
